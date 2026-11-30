@@ -1,0 +1,38 @@
+services:
+  node6:
+    extends:
+      file: docker-compose.yml
+      service: node5
+    environment:
+      NODE_ID: node6
+    volumes:
+      - node6_disk1:/data/disk1
+      - node6_disk2:/data/disk2
+
+  node7:
+    extends:
+      file: docker-compose.yml
+      service: node5
+    environment:
+      NODE_ID: node7
+    volumes:
+      - node7_disk1:/data/disk1
+      - node7_disk2:/data/disk2
+
+  node8:
+    extends:
+      file: docker-compose.yml
+      service: node5
+    environment:
+      NODE_ID: node8
+    volumes:
+      - node8_disk1:/data/disk1
+      - node8_disk2:/data/disk2
+
+volumes:
+  node6_disk1:
+  node6_disk2:
+  node7_disk1:
+  node7_disk2:
+  node8_disk1:
+  node8_disk2:
