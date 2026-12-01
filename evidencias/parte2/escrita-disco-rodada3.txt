@@ -1,0 +1,6 @@
+Rodada 3
+Sist. Arq.      Tam. Usado Disp. Uso% Montado em
+/dev/nvme0n1p2  219G  187G   21G  91% /
+256+0 records in
+256+0 records out
+268435456 bytes (268 MB, 256 MiB) copied, 0,173597 s, 1,5 GB/s

@@ -1,0 +1,13 @@
+{
+  "experimento": "E3",
+  "rotulo": "100MB",
+  "arquivo_local": "/app/.e3-100MB.bin",
+  "tamanho_bytes": 100000000,
+  "rodada": 2,
+  "sucesso": true,
+  "codigo": 0,
+  "tempo_total_s": 3.800011,
+  "vazao_mib_s": 25.096617,
+  "stdout": "OK /e3-100MB-r2.bin — 95.37 MiB, 24 chunks, íntegro, réplicas 3/3, 2.11 s, 45.25 MiB/s\n",
+  "stderr": ""
+}

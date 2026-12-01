@@ -1,0 +1,21 @@
+{
+  "experimento": "E2",
+  "nos": 8,
+  "clientes": 1,
+  "arquivo_bytes": 10000000,
+  "rodada": 1,
+  "sucessos": 1,
+  "tempo_total_s": 1.506005,
+  "vazao_agregada_mib_s": 6.332476,
+  "resultados": [
+    {
+      "cliente": 1,
+      "caminho": "/e2-8-nos-r1-cliente1.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.503454,
+      "stdout": "OK /e2-8-nos-r1-cliente1.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.20 s, 48.82 MiB/s\n",
+      "stderr": ""
+    }
+  ]
+}

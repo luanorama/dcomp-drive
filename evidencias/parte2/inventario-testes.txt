@@ -1,0 +1,68 @@
+tests/test_cluster.py:94:    def test_monitor_repair_and_read_while_copying(self):
+tests/test_cluster.py:129:    def test_recovery_metric_when_replication_finishes_before_death(self):
+tests/test_cluster.py:145:    def test_repair_respects_the_files_replication_factor(self):
+tests/test_cluster.py:156:    def test_commit_ignores_confirmations_from_dead_nodes(self):
+tests/test_cluster.py:171:    def test_drain_keeps_source_until_replacement_is_confirmed(self):
+tests/test_cluster.py:198:    def test_rejoin_checks_bytes_before_advertising_replica(self):
+tests/test_cluster.py:218:    def test_failed_disk_invalidates_its_replica(self):
+tests/test_cluster.py:227:    def test_expired_lease_is_cleaned_without_entering_copy_queue(self):
+tests/test_cluster.py:238:    def test_agent_registers_again_when_controller_requests_it(self):
+tests/test_cluster.py:272:    def test_lifespan_runs_monitor(self):
+tests/test_controller.py:77:def test_health(client):
+tests/test_controller.py:89:def test_create_and_list_dir(client):
+tests/test_controller.py:99:def test_create_nested_dir(client):
+tests/test_controller.py:105:def test_create_dir_no_parent_fails(client):
+tests/test_controller.py:110:def test_create_dir_duplicate_fails(client):
+tests/test_controller.py:116:def test_remove_empty_dir(client):
+tests/test_controller.py:123:def test_remove_nonempty_dir_fails(client):
+tests/test_controller.py:130:def test_remove_nonexistent_dir_fails(client):
+tests/test_controller.py:158:def test_allocate_returns_lease_and_targets(client):
+tests/test_controller.py:172:def test_commit_full_flow(client):
+tests/test_controller.py:200:def test_locate_after_commit(client):
+tests/test_controller.py:223:def test_stat_after_commit(client):
+tests/test_controller.py:251:def test_second_allocate_same_path_returns_409(client):
+tests/test_controller.py:263:def test_locate_during_write_returns_409(client):
+tests/test_controller.py:281:def test_report_corrupt_marks_replica(client):
+tests/test_controller.py:296:def test_report_corrupt_nonexistent_chunk(client):
+tests/test_controller.py:307:def test_move_file(client):
+tests/test_controller.py:319:def test_delete_file(client):
+tests/test_controller.py:331:def test_data_persists_after_restart(client):
+tests/test_demo_scripts.py:9:def test_corruption_script_changes_the_stored_chunk(tmp_path):
+tests/test_pessoa_a_regressoes.py:45:def test_overwrite_stays_visible_until_commit(client):
+tests/test_pessoa_a_regressoes.py:63:def test_quorum_failure_preserves_previous_commit(client):
+tests/test_pessoa_a_regressoes.py:78:def test_confirmed_fake_disk_is_rejected_without_corrupting_old(client):
+tests/test_pessoa_a_regressoes.py:94:def test_expired_lease_releases_new_file_and_restores_existing(client):
+tests/test_pessoa_a_regressoes.py:111:def test_replication_fallback_to_other_disk_same_machine(client):
+tests/test_pessoa_a_regressoes.py:123:def test_per_file_replication_factor(client):
+tests/test_pessoa_a_regressoes.py:138:def test_commit_rejects_chunk_from_previous_version(client):
+tests/test_pessoa_a_regressoes.py:155:def test_expiry_enqueues_physical_cleanup(client):
+tests/test_pessoa_a_regressoes.py:172:def test_two_real_concurrent_allocates_one_lease(client):
+tests/test_pessoa_b_client.py:118:def test_put_sizes_hash_and_exact_stored_size(tmp_path: Path, size: int,
+tests/test_pessoa_b_client.py:141:def test_put_10_mib_uses_three_chunks(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:154:def test_quorum_failure_sends_no_commit(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:168:def test_under_replicated_commit_is_success_with_warning(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:183:def test_retry_reuses_identical_encrypted_bytes(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:197:def test_get_uses_next_replica_and_reports_hash_mismatch(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:217:def test_get_all_bad_leaves_old_destination_and_no_part(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:238:def test_crypto_flags_wrong_key_and_aad(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:287:def test_crypto_errors_before_network_and_wrong_key_does_not_fallback(tmp_path: Path) -> None:
+tests/test_pessoa_b_client.py:321:def test_error_parser_json_shapes(payload: dict[str, Any], expected: str) -> None:
+tests/test_pessoa_b_client.py:326:def test_error_parser_text_empty_and_path_validation(capsys: pytest.CaptureFixture[str]) -> None:
+tests/test_pessoa_b_client.py:340:def test_get_controller_errors_have_clear_messages(tmp_path: Path, status: int,
+tests/test_pessoa_b_integracao.py:68:def test_real_put_get_and_replication_for_edge_sizes(cluster: LocalCluster, tmp_path: Path) -> None:
+tests/test_pessoa_b_integracao.py:93:def test_encryption_hides_known_marker_and_round_trips(cluster: LocalCluster,
+tests/test_pessoa_b_integracao.py:135:def test_scrub_and_direct_get_report_corruption(cluster: LocalCluster, tmp_path: Path) -> None:
+tests/test_pessoa_b_integracao.py:182:def test_copy_verifies_source_and_reports_offline_target(cluster: LocalCluster,
+tests/test_pessoa_b_integracao.py:236:def test_all_corrupt_replicas_leave_destination_untouched(cluster: LocalCluster,
+tests/test_pessoa_b_integracao.py:258:def test_node_failure_fallback_and_under_replicated_state(cluster: LocalCluster,
+tests/test_pessoa_b_integracao.py:295:def test_cli_lease_overwrite_directories_status_drain_and_logs(
+tests/test_pessoa_b_integracao.py:372:def test_lease_conflict_expires_and_next_put_succeeds(
+tests/test_pessoa_b_node.py:30:def test_put_get_idempotent_and_empty_chunk(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:50:def test_invalid_hash_chunk_and_disk_do_not_write(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:73:def test_delete_is_idempotent_and_removes_quarantine(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:91:def test_get_detects_corruption_quarantines_and_reports_once(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:109:def test_successful_get_corruption_report_discards_quarantine(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:122:def test_scrub_discards_reported_corruption_and_retries_failed_report(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:150:def test_listing_restart_tmp_cleanup_and_disk_shape(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:171:def test_duplicate_disk_basename_is_rejected(tmp_path: Path) -> None:
+tests/test_pessoa_b_node.py:182:def test_health_metrics_and_unknown_hash_algorithm(tmp_path: Path) -> None:

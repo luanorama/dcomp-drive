@@ -1,0 +1,19 @@
+Connecting to host node2, port 5202
+[  5] local 172.19.0.3 port 60950 connected to 172.19.0.4 port 5202
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  2.57 GBytes  22.1 Gbits/sec    0    204 KBytes       
+[  5]   1.00-2.00   sec  2.57 GBytes  22.1 Gbits/sec    0    222 KBytes       
+[  5]   2.00-3.00   sec  2.75 GBytes  23.6 Gbits/sec    0    194 KBytes       
+[  5]   3.00-4.00   sec  2.99 GBytes  25.7 Gbits/sec   44    267 KBytes       
+[  5]   4.00-5.00   sec  2.75 GBytes  23.6 Gbits/sec    0    194 KBytes       
+[  5]   5.00-6.00   sec  2.61 GBytes  22.4 Gbits/sec    0    256 KBytes       
+[  5]   6.00-7.00   sec  2.63 GBytes  22.6 Gbits/sec   44    362 KBytes       
+[  5]   7.00-8.00   sec  2.42 GBytes  20.8 Gbits/sec    0    362 KBytes       
+[  5]   8.00-9.00   sec  2.49 GBytes  21.3 Gbits/sec    0    288 KBytes       
+[  5]   9.00-10.00  sec  2.38 GBytes  20.5 Gbits/sec    0    232 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  26.4 GBytes  22.7 Gbits/sec   88            sender
+[  5]   0.00-10.00  sec  26.4 GBytes  22.7 Gbits/sec                  receiver
+
+iperf Done.

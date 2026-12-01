@@ -1,0 +1,2 @@
+Sist. Arq.      Tam. Usado Disp. Uso% Montado em
+/dev/nvme0n1p2  219G  187G   21G  91% /

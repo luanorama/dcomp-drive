@@ -1,0 +1,6 @@
+Diretório esperado: /funcional-diretorio-i2olPc
+OK diretório criado
+- funcional-1kb-eg9NDK.bin  1000 B
+- funcional-1kb-38c4uG.bin  1000 B
+- funcional-100mb-QF0RTT.bin  95.37 MiB
+d funcional-diretorio-i2olPc/

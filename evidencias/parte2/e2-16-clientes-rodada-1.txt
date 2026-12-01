@@ -1,0 +1,156 @@
+{
+  "experimento": "E2",
+  "nos": 8,
+  "clientes": 16,
+  "arquivo_bytes": 10000000,
+  "rodada": 1,
+  "sucessos": 16,
+  "tempo_total_s": 3.521223,
+  "vazao_agregada_mib_s": 43.333773,
+  "resultados": [
+    {
+      "cliente": 1,
+      "caminho": "/e2-8-nos-r1-cliente1.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.314671,
+      "stdout": "OK /e2-8-nos-r1-cliente1.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.59 s, 16.24 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 2,
+      "caminho": "/e2-8-nos-r1-cliente2.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.247813,
+      "stdout": "OK /e2-8-nos-r1-cliente2.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.61 s, 15.73 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 3,
+      "caminho": "/e2-8-nos-r1-cliente3.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.478554,
+      "stdout": "OK /e2-8-nos-r1-cliente3.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.61 s, 15.68 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 4,
+      "caminho": "/e2-8-nos-r1-cliente4.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.313095,
+      "stdout": "OK /e2-8-nos-r1-cliente4.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.60 s, 15.89 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 5,
+      "caminho": "/e2-8-nos-r1-cliente5.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.391536,
+      "stdout": "OK /e2-8-nos-r1-cliente5.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.65 s, 14.69 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 6,
+      "caminho": "/e2-8-nos-r1-cliente6.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.186619,
+      "stdout": "OK /e2-8-nos-r1-cliente6.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.50 s, 18.92 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 7,
+      "caminho": "/e2-8-nos-r1-cliente7.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.206781,
+      "stdout": "OK /e2-8-nos-r1-cliente7.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.55 s, 17.29 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 8,
+      "caminho": "/e2-8-nos-r1-cliente8.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.387997,
+      "stdout": "OK /e2-8-nos-r1-cliente8.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.75 s, 12.71 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 9,
+      "caminho": "/e2-8-nos-r1-cliente9.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.482853,
+      "stdout": "OK /e2-8-nos-r1-cliente9.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.62 s, 15.43 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 10,
+      "caminho": "/e2-8-nos-r1-cliente10.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.429149,
+      "stdout": "OK /e2-8-nos-r1-cliente10.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.58 s, 16.40 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 11,
+      "caminho": "/e2-8-nos-r1-cliente11.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.505736,
+      "stdout": "OK /e2-8-nos-r1-cliente11.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.68 s, 13.94 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 12,
+      "caminho": "/e2-8-nos-r1-cliente12.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.497778,
+      "stdout": "OK /e2-8-nos-r1-cliente12.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.51 s, 18.60 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 13,
+      "caminho": "/e2-8-nos-r1-cliente13.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.282117,
+      "stdout": "OK /e2-8-nos-r1-cliente13.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.56 s, 16.96 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 14,
+      "caminho": "/e2-8-nos-r1-cliente14.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.38937,
+      "stdout": "OK /e2-8-nos-r1-cliente14.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.60 s, 15.80 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 15,
+      "caminho": "/e2-8-nos-r1-cliente15.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 3.484652,
+      "stdout": "OK /e2-8-nos-r1-cliente15.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.54 s, 17.80 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 16,
+      "caminho": "/e2-8-nos-r1-cliente16.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 2.934818,
+      "stdout": "OK /e2-8-nos-r1-cliente16.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.40 s, 23.81 MiB/s\n",
+      "stderr": ""
+    }
+  ]
+}

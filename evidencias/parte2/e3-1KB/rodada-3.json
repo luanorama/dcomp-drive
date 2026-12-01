@@ -1,0 +1,13 @@
+{
+  "experimento": "E3",
+  "rotulo": "1KB",
+  "arquivo_local": "/app/.e3-1KB.bin",
+  "tamanho_bytes": 1000,
+  "rodada": 3,
+  "sucesso": true,
+  "codigo": 0,
+  "tempo_total_s": 1.209906,
+  "vazao_mib_s": 0.000788,
+  "stdout": "OK /e3-1KB-r3.bin — 1000 B, 1 chunks, íntegro, réplicas 3/3, 0.05 s, 0.02 MiB/s\n",
+  "stderr": ""
+}

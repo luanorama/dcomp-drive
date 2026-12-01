@@ -1,0 +1,9 @@
+F06 — removendo a cópia de teste de 1 KB
+OK
+Listagem após remover o arquivo:
+(vazio)
+Removendo o diretório vazio:
+OK
+Listagem final da raiz:
+- funcional-1kb-38c4uG.bin  1000 B
+- funcional-100mb-QF0RTT.bin  95.37 MiB

@@ -1,0 +1,119 @@
+Collecting pytest<10,>=8.0 (from -r requirements-dev.txt (line 1))
+  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7f32b6c0aff0>: Failed to establish a new connection: [Errno 101] Network is unreachable')': /packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl.metadata
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest<10,>=8.0->-r requirements-dev.txt (line 1))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest<10,>=8.0->-r requirements-dev.txt (line 1))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=8.0->-r requirements-dev.txt (line 1))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10,>=8.0->-r requirements-dev.txt (line 1))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 18.9 MB/s eta 0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+plugins: anyio-4.16.0
+collecting ... collected 81 items
+
+tests/test_cluster.py::ClusterTests::test_agent_registers_again_when_controller_requests_it PASSED [  1%]
+tests/test_cluster.py::ClusterTests::test_commit_ignores_confirmations_from_dead_nodes PASSED [  2%]
+tests/test_cluster.py::ClusterTests::test_drain_keeps_source_until_replacement_is_confirmed PASSED [  3%]
+tests/test_cluster.py::ClusterTests::test_expired_lease_is_cleaned_without_entering_copy_queue PASSED [  4%]
+tests/test_cluster.py::ClusterTests::test_failed_disk_invalidates_its_replica PASSED [  6%]
+tests/test_cluster.py::ClusterTests::test_lifespan_runs_monitor PASSED   [  7%]
+tests/test_cluster.py::ClusterTests::test_monitor_repair_and_read_while_copying PASSED [  8%]
+tests/test_cluster.py::ClusterTests::test_recovery_metric_when_replication_finishes_before_death PASSED [  9%]
+tests/test_cluster.py::ClusterTests::test_rejoin_checks_bytes_before_advertising_replica PASSED [ 11%]
+tests/test_cluster.py::ClusterTests::test_repair_respects_the_files_replication_factor PASSED [ 12%]
+tests/test_controller.py::test_health PASSED                             [ 13%]
+tests/test_controller.py::test_create_and_list_dir PASSED                [ 14%]
+tests/test_controller.py::test_create_nested_dir PASSED                  [ 16%]
+tests/test_controller.py::test_create_dir_no_parent_fails PASSED         [ 17%]
+tests/test_controller.py::test_create_dir_duplicate_fails PASSED         [ 18%]
+tests/test_controller.py::test_remove_empty_dir PASSED                   [ 19%]
+tests/test_controller.py::test_remove_nonempty_dir_fails PASSED          [ 20%]
+tests/test_controller.py::test_remove_nonexistent_dir_fails PASSED       [ 22%]
+tests/test_controller.py::test_allocate_returns_lease_and_targets PASSED [ 23%]
+tests/test_controller.py::test_commit_full_flow PASSED                   [ 24%]
+tests/test_controller.py::test_locate_after_commit PASSED                [ 25%]
+tests/test_controller.py::test_stat_after_commit PASSED                  [ 27%]
+tests/test_controller.py::test_second_allocate_same_path_returns_409 PASSED [ 28%]
+tests/test_controller.py::test_locate_during_write_returns_409 PASSED    [ 29%]
+tests/test_controller.py::test_report_corrupt_marks_replica PASSED       [ 30%]
+tests/test_controller.py::test_report_corrupt_nonexistent_chunk PASSED   [ 32%]
+tests/test_controller.py::test_move_file PASSED                          [ 33%]
+tests/test_controller.py::test_delete_file PASSED                        [ 34%]
+tests/test_controller.py::test_data_persists_after_restart PASSED        [ 35%]
+tests/test_demo_scripts.py::test_corruption_script_changes_the_stored_chunk PASSED [ 37%]
+tests/test_pessoa_a_regressoes.py::test_overwrite_stays_visible_until_commit PASSED [ 38%]
+tests/test_pessoa_a_regressoes.py::test_quorum_failure_preserves_previous_commit PASSED [ 39%]
+tests/test_pessoa_a_regressoes.py::test_confirmed_fake_disk_is_rejected_without_corrupting_old PASSED [ 40%]
+tests/test_pessoa_a_regressoes.py::test_expired_lease_releases_new_file_and_restores_existing PASSED [ 41%]
+tests/test_pessoa_a_regressoes.py::test_replication_fallback_to_other_disk_same_machine PASSED [ 43%]
+tests/test_pessoa_a_regressoes.py::test_per_file_replication_factor PASSED [ 44%]
+tests/test_pessoa_a_regressoes.py::test_commit_rejects_chunk_from_previous_version PASSED [ 45%]
+tests/test_pessoa_a_regressoes.py::test_expiry_enqueues_physical_cleanup PASSED [ 46%]
+tests/test_pessoa_a_regressoes.py::test_two_real_concurrent_allocates_one_lease PASSED [ 48%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[False-0] PASSED [ 49%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[False-1] PASSED [ 50%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[False-3] PASSED [ 51%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[False-4] PASSED [ 53%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[False-5] PASSED [ 54%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[True-0] PASSED [ 55%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[True-1] PASSED [ 56%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[True-3] PASSED [ 58%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[True-4] PASSED [ 59%]
+tests/test_pessoa_b_client.py::test_put_sizes_hash_and_exact_stored_size[True-5] PASSED [ 60%]
+tests/test_pessoa_b_client.py::test_put_10_mib_uses_three_chunks PASSED  [ 61%]
+tests/test_pessoa_b_client.py::test_quorum_failure_sends_no_commit PASSED [ 62%]
+tests/test_pessoa_b_client.py::test_under_replicated_commit_is_success_with_warning PASSED [ 64%]
+tests/test_pessoa_b_client.py::test_retry_reuses_identical_encrypted_bytes PASSED [ 65%]
+tests/test_pessoa_b_client.py::test_get_uses_next_replica_and_reports_hash_mismatch PASSED [ 66%]
+tests/test_pessoa_b_client.py::test_get_all_bad_leaves_old_destination_and_no_part PASSED [ 67%]
+tests/test_pessoa_b_client.py::test_crypto_flags_wrong_key_and_aad PASSED [ 69%]
+tests/test_pessoa_b_client.py::test_crypto_errors_before_network_and_wrong_key_does_not_fallback PASSED [ 70%]
+tests/test_pessoa_b_client.py::test_error_parser_json_shapes[payload0-one] PASSED [ 71%]
+tests/test_pessoa_b_client.py::test_error_parser_json_shapes[payload1-two] PASSED [ 72%]
+tests/test_pessoa_b_client.py::test_error_parser_json_shapes[payload2-three] PASSED [ 74%]
+tests/test_pessoa_b_client.py::test_error_parser_text_empty_and_path_validation PASSED [ 75%]
+tests/test_pessoa_b_client.py::test_get_controller_errors_have_clear_messages[404-n\xe3o encontrado] PASSED [ 76%]
+tests/test_pessoa_b_client.py::test_get_controller_errors_have_clear_messages[409-vers\xe3o confirmada] PASSED [ 77%]
+tests/test_pessoa_b_client.py::test_get_controller_errors_have_clear_messages[503-indispon\xedvel] PASSED [ 79%]
+tests/test_pessoa_b_integracao.py::test_real_put_get_and_replication_for_edge_sizes PASSED [ 80%]
+tests/test_pessoa_b_integracao.py::test_encryption_hides_known_marker_and_round_trips PASSED [ 81%]
+tests/test_pessoa_b_integracao.py::test_scrub_and_direct_get_report_corruption PASSED [ 82%]
+tests/test_pessoa_b_integracao.py::test_copy_verifies_source_and_reports_offline_target PASSED [ 83%]
+tests/test_pessoa_b_integracao.py::test_all_corrupt_replicas_leave_destination_untouched PASSED [ 85%]
+tests/test_pessoa_b_integracao.py::test_node_failure_fallback_and_under_replicated_state PASSED [ 86%]
+tests/test_pessoa_b_integracao.py::test_cli_lease_overwrite_directories_status_drain_and_logs PASSED [ 87%]
+tests/test_pessoa_b_integracao.py::test_lease_conflict_expires_and_next_put_succeeds PASSED [ 88%]
+tests/test_pessoa_b_node.py::test_put_get_idempotent_and_empty_chunk PASSED [ 90%]
+tests/test_pessoa_b_node.py::test_invalid_hash_chunk_and_disk_do_not_write PASSED [ 91%]
+tests/test_pessoa_b_node.py::test_delete_is_idempotent_and_removes_quarantine PASSED [ 92%]
+tests/test_pessoa_b_node.py::test_get_detects_corruption_quarantines_and_reports_once PASSED [ 93%]
+tests/test_pessoa_b_node.py::test_successful_get_corruption_report_discards_quarantine PASSED [ 95%]
+tests/test_pessoa_b_node.py::test_scrub_discards_reported_corruption_and_retries_failed_report PASSED [ 96%]
+tests/test_pessoa_b_node.py::test_listing_restart_tmp_cleanup_and_disk_shape PASSED [ 97%]
+tests/test_pessoa_b_node.py::test_duplicate_disk_basename_is_rejected PASSED [ 98%]
+tests/test_pessoa_b_node.py::test_health_metrics_and_unknown_hash_algorithm PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:40
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 81 passed, 1 warning in 28.85s ========================

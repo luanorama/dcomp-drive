@@ -1,0 +1,84 @@
+{
+  "experimento": "E1",
+  "nos": 8,
+  "clientes": 8,
+  "arquivo_bytes": 10000000,
+  "rodada": 3,
+  "sucessos": 8,
+  "tempo_total_s": 1.945912,
+  "vazao_agregada_mib_s": 39.207297,
+  "resultados": [
+    {
+      "cliente": 1,
+      "caminho": "/e1-8-nos-r3-cliente1.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.901775,
+      "stdout": "OK /e1-8-nos-r3-cliente1.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.39 s, 24.37 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 2,
+      "caminho": "/e1-8-nos-r3-cliente2.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.942926,
+      "stdout": "OK /e1-8-nos-r3-cliente2.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.43 s, 22.27 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 3,
+      "caminho": "/e1-8-nos-r3-cliente3.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.898864,
+      "stdout": "OK /e1-8-nos-r3-cliente3.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.42 s, 22.93 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 4,
+      "caminho": "/e1-8-nos-r3-cliente4.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.915371,
+      "stdout": "OK /e1-8-nos-r3-cliente4.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.40 s, 24.09 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 5,
+      "caminho": "/e1-8-nos-r3-cliente5.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.923068,
+      "stdout": "OK /e1-8-nos-r3-cliente5.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.43 s, 22.43 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 6,
+      "caminho": "/e1-8-nos-r3-cliente6.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.937724,
+      "stdout": "OK /e1-8-nos-r3-cliente6.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.43 s, 22.13 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 7,
+      "caminho": "/e1-8-nos-r3-cliente7.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.920625,
+      "stdout": "OK /e1-8-nos-r3-cliente7.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.41 s, 23.51 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 8,
+      "caminho": "/e1-8-nos-r3-cliente8.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.93077,
+      "stdout": "OK /e1-8-nos-r3-cliente8.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.41 s, 23.04 MiB/s\n",
+      "stderr": ""
+    }
+  ]
+}

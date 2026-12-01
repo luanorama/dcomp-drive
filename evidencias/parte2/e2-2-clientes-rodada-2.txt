@@ -1,0 +1,30 @@
+{
+  "experimento": "E2",
+  "nos": 8,
+  "clientes": 2,
+  "arquivo_bytes": 10000000,
+  "rodada": 2,
+  "sucessos": 2,
+  "tempo_total_s": 1.4359,
+  "vazao_agregada_mib_s": 13.283299,
+  "resultados": [
+    {
+      "cliente": 1,
+      "caminho": "/e2-8-nos-r2-cliente1.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.413328,
+      "stdout": "OK /e2-8-nos-r2-cliente1.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.23 s, 41.36 MiB/s\n",
+      "stderr": ""
+    },
+    {
+      "cliente": 2,
+      "caminho": "/e2-8-nos-r2-cliente2.bin",
+      "ok": true,
+      "codigo": 0,
+      "tempo_s": 1.433258,
+      "stdout": "OK /e2-8-nos-r2-cliente2.bin — 9.54 MiB, 3 chunks, íntegro, réplicas 3/3, 0.25 s, 37.93 MiB/s\n",
+      "stderr": ""
+    }
+  ]
+}

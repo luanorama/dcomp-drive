@@ -1,0 +1,17 @@
+Arquivo no DComp Drive: /funcional-1kb-38c4uG.bin
+OK /funcional-1kb-38c4uG.bin — 1000 B, 1 chunks, íntegro, réplicas 3/3, 0.04 s, 0.03 MiB/s
+Caminho: /funcional-1kb-38c4uG.bin
+Tamanho armazenado: 1000 B
+Modificado: 2026-11-30T23:36:18+00:00
+Hash: bea3ae9d1da8dc2c04c15d38744807a692db00d5e29c07149e1697fa83b1292d
+Versão: 1
+Estado: íntegro
+Réplicas desejadas: 3
+Chunk 0:
+  node2/disk1 — ok
+  node4/disk1 — ok
+  node5/disk1 — ok
+Réplicas ok mín./N: 3/3
+OK /funcional-1kb-38c4uG.bin para /app/evidencias/parte2/funcional-1kb-38c4uG/baixado.bin — 1000 B, 1 chunks, 0.01 s, 0.11 MiB/s
+SHA-256 esperado: bea3ae9d1da8dc2c04c15d38744807a692db00d5e29c07149e1697fa83b1292d
+sha256sum: evidencias/parte2/funcional-1kb-38c4uG/baixado.bin: Permissão negada

@@ -1,0 +1,23 @@
+{
+  "experimento": "E5",
+  "replicas_solicitadas": 1,
+  "rodada": 1,
+  "escrita_ok": false,
+  "leitura_ok": false,
+  "tempo_escrita_s": 0.890056,
+  "tempo_leitura_s": 0.863834,
+  "vazao_escrita_mib_s": null,
+  "vazao_leitura_mib_s": null,
+  "hash_esperado": "b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858",
+  "hash_observado": "",
+  "hash_ok": false,
+  "espaco_usado_antes_bytes": 3319501889536,
+  "espaco_usado_depois_escrita_bytes": 3319501889536,
+  "aumento_espaco_bytes": 0,
+  "stat": "",
+  "erros": {
+    "escrita": "{\"ts\":\"2026-12-01T01:34:12.146Z\",\"component\":\"client.transfer\",\"level\":\"warning\",\"event\":\"op_failed\",\"op\":\"put\",\"path\":\"/e5-n1-r1.bin\",\"error\":\"Nível de réplicas (1) não pode ser menor que W (2).\"}\nERRO: Nível de réplicas (1) não pode ser menor que W (2).\n{\"ts\":\"2026-12-01T01:34:12.146Z\",\"component\":\"client.cli\",\"level\":\"warning\",\"event\":\"op_failed\",\"op\":\"put\",\"error\":\"Nível de réplicas (1) não pode ser menor que W (2).\"}\n",
+    "leitura": "ERRO: Arquivo não encontrado no DComp Drive.\n{\"ts\":\"2026-12-01T01:34:13.018Z\",\"component\":\"client.cli\",\"level\":\"warning\",\"event\":\"op_failed\",\"op\":\"get\",\"error\":\"Arquivo não encontrado no DComp Drive.\"}\n",
+    "hash": "sha256sum: /app/.e5-download-n1-r1.bin: No such file or directory\n"
+  }
+}

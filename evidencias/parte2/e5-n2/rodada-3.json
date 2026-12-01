@@ -1,0 +1,23 @@
+{
+  "experimento": "E5",
+  "replicas_solicitadas": 2,
+  "rodada": 3,
+  "escrita_ok": true,
+  "leitura_ok": true,
+  "tempo_escrita_s": 0.96577,
+  "tempo_leitura_s": 1.108267,
+  "vazao_escrita_mib_s": 9.874755,
+  "vazao_leitura_mib_s": 8.605094,
+  "hash_esperado": "b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858",
+  "hash_observado": "b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858  /app/.e5-download-n2-r3.bin",
+  "hash_ok": true,
+  "espaco_usado_antes_bytes": 3320308064256,
+  "espaco_usado_depois_escrita_bytes": 3320308064256,
+  "aumento_espaco_bytes": 0,
+  "stat": "Caminho: /e5-n2-r3.bin\nTamanho armazenado: 9.54 MiB\nModificado: 2026-12-01T01:35:13+00:00\nHash: b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858\nVersão: 1\nEstado: íntegro\nRéplicas desejadas: 2\nChunk 0:\n  node1/disk1 — ok\n  node7/disk1 — ok\nChunk 1:\n  node1/disk1 — ok\n  node7/disk1 — ok\nChunk 2:\n  node1/disk1 — ok\n  node7/disk1 — ok\nRéplicas ok mín./N: 2/2\n",
+  "erros": {
+    "escrita": "",
+    "leitura": "",
+    "hash": ""
+  }
+}

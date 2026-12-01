@@ -1,0 +1,23 @@
+{
+  "experimento": "E6",
+  "replicas_solicitadas": 3,
+  "rodada": 1,
+  "escrita_ok": true,
+  "leitura_ok": true,
+  "tempo_escrita_s": 1.444639,
+  "tempo_leitura_s": 1.293232,
+  "vazao_escrita_mib_s": 6.601472,
+  "vazao_leitura_mib_s": 7.374346,
+  "hash_esperado": "b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858",
+  "hash_observado": "b8accc8487f8ca4badc228b5b1031644919a1bfea3bfb073cd0195f7e24db858  /app/.e5-download-n3-r1.bin",
+  "hash_ok": true,
+  "espaco_usado_antes_bytes": 3322894540800,
+  "espaco_usado_depois_escrita_bytes": 3323006418944,
+  "aumento_espaco_bytes": 111878144,
+  "stat": "Caminho: /e6-enc-n3-r1.bin\nTamanho armazenado: 9.54 MiB\nModificado: 2026-12-01T01:47:06+00:00\nHash: 15dae13cfed9ade02b49ed814a2d2d3dcb93765385271f6d0b415d2cb378f001\nVersão: 1\nEstado: sub-replicado\nRéplicas desejadas: 3\nChunk 0:\n  node1/disk1 — ok\n  node1/disk2 — ok\nChunk 1:\n  node1/disk1 — ok\n  node1/disk2 — ok\nChunk 2:\n  node1/disk1 — ok\n  node1/disk2 — ok\nRéplicas ok mín./N: 2/3\n",
+  "erros": {
+    "escrita": "{\"ts\":\"2026-12-01T01:47:06.436Z\",\"component\":\"client.transfer\",\"level\":\"warning\",\"event\":\"allocation_warning\",\"path\":\"/e6-enc-n3-r1.bin\",\"warning\":\"Apenas 2 discos disponíveis (N=3); sub-replicado.\"}\n",
+    "leitura": "",
+    "hash": ""
+  }
+}

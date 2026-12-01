@@ -1,0 +1,10 @@
+ Container dcomp-drive-node1-1 Killing 
+ Container dcomp-drive-node1-1 Killed 
+Primeira observação de node1 dead: 9.416 s
+Primeira observação de 3 réplicas saudáveis por chunk: 31.658 s
+OK /funcional-100mb-QF0RTT.bin para /tmp/queda-falha-um-no-G4jkV4.bin — 95.37 MiB, 24 chunks, 0.98 s, 97.26 MiB/s
+/tmp/queda-falha-um-no-G4jkV4.bin: OK
+ Container dcomp-drive-controller-1 Waiting 
+ Container dcomp-drive-controller-1 Healthy 
+ Container dcomp-drive-node1-1 Starting 
+ Container dcomp-drive-node1-1 Started 

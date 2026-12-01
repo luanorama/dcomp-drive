@@ -1,0 +1,7 @@
+Conteúdo antes da tentativa:
+- renomeado-1kb.bin  1000 B
+ERRO: Diretório '/funcional-diretorio-i2olPc' não está vazio.
+{"ts":"2026-11-30T23:41:45.280Z","component":"client.cli","level":"warning","event":"op_failed","op":"rmdir","error":"Diretório '/funcional-diretorio-i2olPc' não está vazio."}
+Código de saída do rmdir: 1
+Conteúdo após a tentativa:
+- renomeado-1kb.bin  1000 B

@@ -1,0 +1,104 @@
+Caminho: /funcional-100mb-QF0RTT.bin
+Tamanho armazenado: 95.37 MiB
+Modificado: 2026-11-30T23:38:50+00:00
+Hash: 9e793efb1b7dbbafca581258d294fe3c5634f411ee9b1d76fe306ec444389cb8
+Versão: 1
+Estado: íntegro
+Réplicas desejadas: 3
+Chunk 0:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 1:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 2:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 3:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 4:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 5:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 6:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 7:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 8:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 9:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 10:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 11:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 12:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 13:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 14:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 15:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 16:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 17:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 18:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 19:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 20:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 21:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 22:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Chunk 23:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node4/disk1 — ok
+Réplicas ok mín./N: 3/3

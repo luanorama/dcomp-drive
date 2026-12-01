@@ -1,0 +1,21 @@
+Movendo /funcional-1kb-eg9NDK.bin para /funcional-diretorio-i2olPc/renomeado-1kb.bin
+OK
+Listagem da raiz:
+- funcional-1kb-38c4uG.bin  1000 B
+- funcional-100mb-QF0RTT.bin  95.37 MiB
+d funcional-diretorio-i2olPc/
+Listagem do diretório de destino:
+- renomeado-1kb.bin  1000 B
+Metadados após a mudança:
+Caminho: /funcional-diretorio-i2olPc/renomeado-1kb.bin
+Tamanho armazenado: 1000 B
+Modificado: 2026-11-30T23:40:34+00:00
+Hash: bea3ae9d1da8dc2c04c15d38744807a692db00d5e29c07149e1697fa83b1292d
+Versão: 1
+Estado: íntegro
+Réplicas desejadas: 3
+Chunk 0:
+  node1/disk1 — ok
+  node3/disk1 — ok
+  node5/disk1 — ok
+Réplicas ok mín./N: 3/3
