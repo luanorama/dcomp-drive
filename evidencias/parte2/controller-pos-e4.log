@@ -1,0 +1,300 @@
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+controller-1  |     response = await f(request)
+controller-1  |                ^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+controller-1  |     raw_response = await run_endpoint_function(
+controller-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+controller-1  |     return await run_in_threadpool(dependant.call, **values)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+controller-1  |     return await anyio.to_thread.run_sync(func, *args)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+controller-1  |     return await get_async_backend().run_sync_in_worker_thread(
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+controller-1  |     return await future
+controller-1  |            ^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+controller-1  |     result = context.run(func, *args)
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/app/controller/routers/cluster.py", line 79, in heartbeat
+controller-1  |     conn.execute("BEGIN IMMEDIATE")
+controller-1  | sqlite3.OperationalError: database is locked
+controller-1  | {"ts": "2026-12-01T02:05:02Z", "component": "controller.main", "level": "ERROR", "event": "unhandled_exception", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py\", line 165, in __call__\n    await self.app(scope, receive, _send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 62, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 715, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 735, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 288, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 76, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 73, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 301, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 214, in run_endpoint_function\n    return await run_in_threadpool(dependant.call, **values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 39, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/routers/cluster.py\", line 79, in heartbeat\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | ERROR:    Exception in ASGI application
+controller-1  | Traceback (most recent call last):
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+controller-1  |     result = await app(  # type: ignore[func-returns-value]
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+controller-1  |     return await self.app(scope, receive, send)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+controller-1  |     await super().__call__(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+controller-1  |     await self.app(scope, receive, _send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+controller-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+controller-1  |     await route.handle(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+controller-1  |     await self.app(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+controller-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+controller-1  |     response = await f(request)
+controller-1  |                ^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+controller-1  |     raw_response = await run_endpoint_function(
+controller-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+controller-1  |     return await run_in_threadpool(dependant.call, **values)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+controller-1  |     return await anyio.to_thread.run_sync(func, *args)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+controller-1  |     return await get_async_backend().run_sync_in_worker_thread(
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+controller-1  |     return await future
+controller-1  |            ^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+controller-1  |     result = context.run(func, *args)
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/app/controller/routers/cluster.py", line 79, in heartbeat
+controller-1  |     conn.execute("BEGIN IMMEDIATE")
+controller-1  | sqlite3.OperationalError: database is locked
+controller-1  | {"ts": "2026-12-01T02:05:02Z", "component": "controller.main", "level": "ERROR", "event": "unhandled_exception", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py\", line 165, in __call__\n    await self.app(scope, receive, _send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 62, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 715, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 735, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 288, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 76, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 73, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 301, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 214, in run_endpoint_function\n    return await run_in_threadpool(dependant.call, **values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 39, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/routers/cluster.py\", line 79, in heartbeat\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | ERROR:    Exception in ASGI application
+controller-1  | Traceback (most recent call last):
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+controller-1  |     result = await app(  # type: ignore[func-returns-value]
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+controller-1  |     return await self.app(scope, receive, send)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+controller-1  |     await super().__call__(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+controller-1  |     await self.app(scope, receive, _send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+controller-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+controller-1  |     await route.handle(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+controller-1  |     await self.app(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+controller-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+controller-1  |     response = await f(request)
+controller-1  |                ^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+controller-1  |     raw_response = await run_endpoint_function(
+controller-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+controller-1  |     return await run_in_threadpool(dependant.call, **values)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+controller-1  |     return await anyio.to_thread.run_sync(func, *args)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+controller-1  |     return await get_async_backend().run_sync_in_worker_thread(
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+controller-1  |     return await future
+controller-1  |            ^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+controller-1  |     result = context.run(func, *args)
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/app/controller/routers/cluster.py", line 79, in heartbeat
+controller-1  |     conn.execute("BEGIN IMMEDIATE")
+controller-1  | sqlite3.OperationalError: database is locked
+controller-1  | {"ts": "2026-12-01T02:05:02Z", "component": "controller.main", "level": "ERROR", "event": "unhandled_exception", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py\", line 165, in __call__\n    await self.app(scope, receive, _send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 62, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 715, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 735, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 288, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 76, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 73, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 301, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 214, in run_endpoint_function\n    return await run_in_threadpool(dependant.call, **values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 39, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/routers/cluster.py\", line 79, in heartbeat\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | ERROR:    Exception in ASGI application
+controller-1  | Traceback (most recent call last):
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+controller-1  |     result = await app(  # type: ignore[func-returns-value]
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+controller-1  |     return await self.app(scope, receive, send)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+controller-1  |     await super().__call__(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+controller-1  |     await self.app(scope, receive, _send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+controller-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+controller-1  |     await route.handle(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+controller-1  |     await self.app(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+controller-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+controller-1  |     response = await f(request)
+controller-1  |                ^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+controller-1  |     raw_response = await run_endpoint_function(
+controller-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+controller-1  |     return await run_in_threadpool(dependant.call, **values)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+controller-1  |     return await anyio.to_thread.run_sync(func, *args)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+controller-1  |     return await get_async_backend().run_sync_in_worker_thread(
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+controller-1  |     return await future
+controller-1  |            ^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+controller-1  |     result = context.run(func, *args)
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/app/controller/routers/cluster.py", line 79, in heartbeat
+controller-1  |     conn.execute("BEGIN IMMEDIATE")
+controller-1  | sqlite3.OperationalError: database is locked
+controller-1  | {"ts": "2026-12-01T02:05:02Z", "component": "controller.main", "level": "ERROR", "event": "unhandled_exception", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py\", line 165, in __call__\n    await self.app(scope, receive, _send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 62, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 715, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 735, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 288, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 76, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 73, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 301, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 214, in run_endpoint_function\n    return await run_in_threadpool(dependant.call, **values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 39, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func, *args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/routers/cluster.py\", line 79, in heartbeat\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | ERROR:    Exception in ASGI application
+controller-1  | Traceback (most recent call last):
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 409, in run_asgi
+controller-1  |     result = await app(  # type: ignore[func-returns-value]
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+controller-1  |     return await self.app(scope, receive, send)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+controller-1  |     await super().__call__(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 113, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+controller-1  |     await self.app(scope, receive, _send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+controller-1  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 715, in __call__
+controller-1  |     await self.middleware_stack(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 735, in app
+controller-1  |     await route.handle(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+controller-1  |     await self.app(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+controller-1  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+controller-1  |     raise exc
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+controller-1  |     await app(scope, receive, sender)
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+controller-1  |     response = await f(request)
+controller-1  |                ^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+controller-1  |     raw_response = await run_endpoint_function(
+controller-1  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 214, in run_endpoint_function
+controller-1  |     return await run_in_threadpool(dependant.call, **values)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 39, in run_in_threadpool
+controller-1  |     return await anyio.to_thread.run_sync(func, *args)
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+controller-1  |     return await get_async_backend().run_sync_in_worker_thread(
+controller-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+controller-1  |     return await future
+controller-1  |            ^^^^^^^^^^^^
+controller-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+controller-1  |     result = context.run(func, *args)
+controller-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+controller-1  |   File "/app/controller/routers/cluster.py", line 79, in heartbeat
+controller-1  |     conn.execute("BEGIN IMMEDIATE")
+controller-1  | sqlite3.OperationalError: database is locked
+controller-1  | INFO:     127.0.0.1:36418 - "GET /health HTTP/1.1" 200 OK
+controller-1  | INFO:     172.19.0.1:34024 - "GET /status HTTP/1.1" 200 OK
+controller-1  | {"ts": "2026-12-01T02:05:03Z", "component": "controller.cluster_worker", "level": "ERROR", "event": "cluster_worker_failed", "task": "monitor", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/app/controller/workers/cluster.py\", line 149, in repeat\n    await action()\n  File \"/app/controller/workers/cluster.py\", line 54, in monitor\n    for failure in await asyncio.to_thread(heartbeats.check_heartbeats):\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/threads.py\", line 25, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/workers/heartbeats.py\", line 31, in check_heartbeats\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | {"ts": "2026-12-01T02:05:03Z", "component": "controller.cluster_worker", "level": "ERROR", "event": "cluster_worker_failed", "task": "<lambda>", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/app/controller/workers/cluster.py\", line 149, in repeat\n    await action()\n  File \"/usr/local/lib/python3.12/asyncio/threads.py\", line 25, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/workers/maintenance.py\", line 174, in expired_uploads\n    repo.cleanup_expired_uploads(conn)\n  File \"/app/controller/repository.py\", line 443, in cleanup_expired_uploads\n    conn.execute('BEGIN IMMEDIATE')\nsqlite3.OperationalError: database is locked"}
+controller-1  | {"ts": "2026-12-01T02:05:04Z", "component": "controller.cluster_worker", "level": "ERROR", "event": "cluster_worker_failed", "task": "<lambda>", "error": "database is locked", "exc": "Traceback (most recent call last):\n  File \"/app/controller/workers/cluster.py\", line 149, in repeat\n    await action()\n  File \"/app/controller/workers/cluster.py\", line 115, in repair\n    plan = await asyncio.to_thread(maintenance.plan_copy, chunk)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/threads.py\", line 25, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/controller/workers/maintenance.py\", line 105, in plan_copy\n    conn.execute(\"BEGIN IMMEDIATE\")\nsqlite3.OperationalError: database is locked"}
+controller-1  | INFO:     127.0.0.1:36430 - "GET /health HTTP/1.1" 200 OK
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "controller.reconciliation", "level": "INFO", "event": "node_reconciled", "node_id": "node1", "inventory_size": 4249}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "close.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "connect_tcp.started host='node7' port=9000 local_address=None timeout=10.0 socket_options=None"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.connection", "level": "DEBUG", "event": "connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7fe0eedcab40>"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "send_request_headers.started request=<Request [b'GET']>"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "send_request_headers.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "send_request_body.started request=<Request [b'GET']>"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "send_request_body.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "receive_response_headers.started request=<Request [b'GET']>"}
+controller-1  | INFO:     172.19.0.5:52848 - "POST /nodes/node7/heartbeat HTTP/1.1" 200 OK
+controller-1  | INFO:     172.19.0.8:44878 - "POST /nodes/node5/heartbeat HTTP/1.1" 200 OK
+controller-1  | INFO:     172.19.0.4:44480 - "POST /nodes/node6/heartbeat HTTP/1.1" 200 OK
+controller-1  | INFO:     172.19.0.7:55858 - "POST /nodes/node3/heartbeat HTTP/1.1" 200 OK
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Tue, 01 Dec 2026 02:05:07 GMT'), (b'server', b'uvicorn'), (b'content-length', b'380852'), (b'content-type', b'application/json')])"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpx", "level": "INFO", "event": "HTTP Request: GET http://node7:9000/chunks \"HTTP/1.1 200 OK\""}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "receive_response_body.started request=<Request [b'GET']>"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "receive_response_body.complete"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "response_closed.started"}
+controller-1  | {"ts": "2026-12-01T02:05:08Z", "component": "httpcore.http11", "level": "DEBUG", "event": "response_closed.complete"}
